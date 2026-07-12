@@ -7,15 +7,16 @@
   home.homeDirectory = "/home/scarlex";
   home.stateVersion = "25.05";
   
-  programs.git = {
-    enable = true;
-    settings.user = {
-        name  = "alexander-jensen";
-        email = "alex.david.jensen@gmail.com";
-    };
-    userName = "alexander-jensen";
-    userEmail = "alex.david.jensen@gmail.com";
-  };
+  # Not working correctly for some reason
+#  programs.git = {
+#    enable = true;
+#    settings.user = {
+#        name  = "alexander-jensen";
+#        email = "alex.david.jensen@gmail.com";
+#    };
+#    userName = "alexander-jensen";
+#    userEmail = "alex.david.jensen@gmail.com";
+#  };
   
   programs.gh = {
     enable = true;
