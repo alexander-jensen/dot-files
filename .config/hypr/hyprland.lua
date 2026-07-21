@@ -47,16 +47,6 @@ local menu        = "wofi"
 
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
--- Autostart necessary processes (like notifications daemons, status bars, etc.)
--- Or execute your favorite apps at launch like this:
---
--- hl.on("hyprland.start", function () 
---   hl.exec_cmd(terminal)
---   hl.exec_cmd("nm-applet")
---   hl.exec_cmd("waybar & hyprpaper & firefox")
--- end)
-
-
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
@@ -368,6 +358,7 @@ hl.bind(mainMod .. " + D",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.window.move({ workspace = "special:magic" }))
 
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
+hl.bind(mainMod .. " + CONTROL + SHIFT + L", hl.dsp.exec_cmd('pidof hyprlock || hyprlock & loginctl lock-session & systemctl suspend'))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -433,20 +424,31 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name  = "ZZZ Little Window",
+    match = { 
+      initial_class = "^steam_app_4162040$", 
+      initial_title = "" 
+    },
+     size = {1, 1},
+     move = {-40, -40}
+})
+
+hl.window_rule({
+    name  = "ZZZ float",
+    match = { 
+      initial_class = "^steam_app_4162040$", 
+      initial_title = "Zenless Zone Zero" 
+    },
+    float = true
+})
+
+hl.window_rule({
     name  = "Discord OnTop",
     match = {class = "discord",  initial_title = "^Discord Popout$" },
     float = true,
     pin = true
 })
 
-
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
 hl.window_rule({

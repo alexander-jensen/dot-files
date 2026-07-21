@@ -24,13 +24,13 @@
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  fileSystems."/hdd" = 
+  fileSystems."/ssd" = 
   {
     device = "/dev/sdb1";
     fsType="ntfs";
   };
   
-  fileSystems."/ssd" = 
+  fileSystems."/hdd" = 
   {
     device = "dev/sda1";
     fsType="ntfs";
