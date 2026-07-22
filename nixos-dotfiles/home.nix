@@ -15,8 +15,6 @@
         name  = "alexander-jensen";
         email = "alex.david.jensen@gmail.com";
     };
-    userName = "alexander-jensen";
-    userEmail = "alex.david.jensen@gmail.com";
   };
   
   programs.gh = {

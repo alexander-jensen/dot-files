@@ -25,16 +25,11 @@
     };
 
   fileSystems."/ssd" = 
-  {
-    device = "/dev/sdb1";
-    fsType="ntfs";
-  };
-  
-  fileSystems."/hdd" = 
-  {
-    device = "dev/sda1";
-    fsType="ntfs";
-  };
+    {
+      device = "/dev/nvme0n1p3";
+      fsType = "exfat";
+      options = [ "users" "nofail" ];
+    };
 
   swapDevices = [ ];
 
