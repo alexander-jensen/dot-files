@@ -137,6 +137,7 @@
     kdePackages.ffmpegthumbs
     kdePackages.qtsvg 
     kdePackages.ark
+    kdePackages.kolourpaint
     steam
     krita
     pavucontrol

@@ -10,6 +10,7 @@
   # Not working correctly for some reason
   programs.git = {
     enable = true;
+    package = pkgs.git.override { withLibsecret = true; };
     settings.user = {
         name  = "alexander-jensen";
         email = "alex.david.jensen@gmail.com";

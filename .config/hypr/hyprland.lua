@@ -443,6 +443,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name  = "Copy Dolphin Float",
+    match = { 
+      initial_class = "^Copying — Dolphin$", 
+    },
+    float = true
+})
+
+hl.window_rule({
     name  = "Discord OnTop",
     match = {class = "discord",  initial_title = "^Discord Popout$" },
     float = true,
