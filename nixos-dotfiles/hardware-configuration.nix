@@ -24,13 +24,6 @@
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  fileSystems."/ssd" = 
-    {
-      device = "/dev/nvme0n1p3";
-      fsType = "exfat";
-      options = [ "users" "nofail" ];
-    };
-
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
