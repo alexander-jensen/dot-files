@@ -92,6 +92,7 @@
     enable = true;
     powerOnBoot = true;
   };
+  services.blueman.enable = true;
 
   hardware.graphics = {
     enable = true;
@@ -104,6 +105,7 @@
   system.stateVersion = "25.05"; # Dont change
   environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/dot-files/nixos-dotfiles#scarlex";
+    nixedit = "vim ~/dot-files/nixos-dotfiles/";
   };
 
   # Fonts
@@ -137,6 +139,8 @@
     kdePackages.qtsvg 
     kdePackages.ark
     kdePackages.kolourpaint
+    easyeffects
+    hyfetch
     steam
     krita
     pavucontrol
