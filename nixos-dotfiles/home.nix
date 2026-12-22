@@ -61,13 +61,34 @@
    '';
   };
 
-  programs.zsh= {
+
+  programs.zsh = {
     enable = true;
-    profileExtra = ''
-        exec start-hyprland
-   '';
-    initContent = builtins.readFile ../home/.zshrc;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    shellAliases = {
+        ll = "ls -l";
+    };
+    dotDir = "~/";
+    initContent = builtins.readFile ./zshrc.conf;
+    oh-my-zsh = {
+      enable = true;
+      theme = "agnoster";
+      plugins = [
+        "sudo"
+        "terraform"
+        "systemadmin"
+        "vi-mode"
+        "python"
+      ];
+    };
   };
+  
+  #users.defaultUserShell = pkgs.zsh;
+#  home-manager.users.scarlex = {
+#    programs.zsh.enable = true;
+#  };
 
 #  wayland.windowManager.hyprland = {
 #    enable = true; # enable Hyprland

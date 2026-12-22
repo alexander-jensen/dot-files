@@ -9,7 +9,6 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./hyprland-config.nix
-      ./zsh.nix
       ./obs.nix
       ./anki.nix
       ./mpv.nix
@@ -120,6 +119,9 @@
     ipafont
     kochi-substitute
   ];
+
+  programs.zsh.enable = true;
+  environment.shells = with pkgs; [ zsh ];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
