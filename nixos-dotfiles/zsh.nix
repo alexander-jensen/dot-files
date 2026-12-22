@@ -3,7 +3,9 @@
 {
   programs.zsh = {
     enable = true;
+    enableGlobalCompInit = false;
     enableCompletion = true;
+    syntaxHighlighting.enable = true;
     shellAliases = {
         ll = "ls -l";
         update = "sudo nixos-rebuild switch";

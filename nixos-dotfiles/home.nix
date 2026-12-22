@@ -16,12 +16,41 @@
         email = "alex.david.jensen@gmail.com";
     };
   };
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    x11.enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 16;
+  };
+  programs.vim = {
+    enable = true;
+    defaultEditor = true;
+    plugins = with pkgs.vimPlugins; [ vim-airline ];
+    settings = { ignorecase = true; };
+  };
+
+  gtk = {
+    enable = true;
+    cursorTheme = {
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
+    };
+  # Note the different syntax for gtk3 and gtk4
+    gtk3.extraConfig = {
+      "gtk-cursor-theme-name" = "Bibata-Modern-Classic";
+    };
+    gtk4.extraConfig = {
+      Settings = ''
+      gtk-cursor-theme-name=Bibata-Modern-Classic
+      '';
+    };
+  };
   
   programs.gh = {
     enable = true;
-    gitCredentialHelper = {
-      enable = true;
-    };
+    gitCredentialHelper.enable = true;  
   };
 
   programs.bash = {
@@ -37,7 +66,9 @@
     profileExtra = ''
         exec start-hyprland
    '';
+    #initContent = builtins.readFile ../home/.zshrc;
   };
+
 #  wayland.windowManager.hyprland = {
 #    enable = true; # enable Hyprland
 #    systemd.enable = true;
