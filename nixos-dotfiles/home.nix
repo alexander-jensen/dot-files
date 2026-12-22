@@ -66,7 +66,7 @@
     profileExtra = ''
         exec start-hyprland
    '';
-    #initContent = builtins.readFile ../home/.zshrc;
+    initContent = builtins.readFile ../home/.zshrc;
   };
 
 #  wayland.windowManager.hyprland = {
