@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   programs.home-manager.enable = true;
@@ -70,12 +70,12 @@
     shellAliases = {
         ll = "ls -l";
     };
-    dotDir = "~/";
-    initContent = builtins.readFile ./zshrc.conf;
+    initContent = lib.mkOrder 1500 (builtins.readFile ./zshrc.conf);
     oh-my-zsh = {
       enable = true;
       theme = "agnoster";
       plugins = [
+        "git"
         "sudo"
         "terraform"
         "systemadmin"

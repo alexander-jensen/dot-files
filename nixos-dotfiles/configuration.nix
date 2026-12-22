@@ -121,6 +121,7 @@
   ];
 
   programs.zsh.enable = true;
+  programs.git.enable = true;
   environment.shells = with pkgs; [ zsh ];
 
   # List packages installed in system profile.
