@@ -55,10 +55,12 @@
 
   programs.bash = {
     enable = true;
-    bashrcExtra = "EXPORT GRIM_DEFAULT_DIR = /tmp";
+    bashrcExtra = "export GRIM_DEFAULT_DIR=/tmp";
     profileExtra = ''
+      if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = /dev/tty1 ]; then
         exec start-hyprland
-   '';
+      fi
+    '';
   };
 
 
