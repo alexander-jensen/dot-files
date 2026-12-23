@@ -26,9 +26,11 @@
   };
   programs.vim = {
     enable = true;
+    #package = pkgs.vim-full;
     defaultEditor = true;
-    plugins = with pkgs.vimPlugins; [ vim-airline ];
-    settings = { ignorecase = true; };
+    plugins = with pkgs.vimPlugins; [ 
+      vim-airline 
+    ];
   };
 
   gtk = {

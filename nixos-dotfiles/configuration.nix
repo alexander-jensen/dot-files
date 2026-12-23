@@ -122,6 +122,10 @@
 
   programs.zsh.enable = true;
   programs.git.enable = true;
+  programs.vim = {
+    enable = true;
+    package = pkgs.vim-full;
+  };
   environment.shells = with pkgs; [ zsh ];
 
   # List packages installed in system profile.
