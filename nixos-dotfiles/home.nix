@@ -30,7 +30,16 @@
     defaultEditor = true;
     plugins = with pkgs.vimPlugins; [ 
       vim-airline 
+      SimpylFold
+      rainbow
+      gruvbox
+      jellybeans-vim
+      ctrlp-vim
+      vim-surround
+      emmet-vim
+      coc-nvim
     ];
+    extraConfig = (builtins.readFile ./vimrc.conf);
   };
 
   gtk = {
@@ -58,6 +67,7 @@
   programs.bash = {
     enable = true;
     bashrcExtra = "export GRIM_DEFAULT_DIR=/tmp";
+    # Execute  only if variable is empty and TTY is non-graphical
     profileExtra = ''
       if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = /dev/tty1 ]; then
         exec start-hyprland
@@ -88,16 +98,4 @@
       ];
     };
   };
-  
-  #users.defaultUserShell = pkgs.zsh;
-#  home-manager.users.scarlex = {
-#    programs.zsh.enable = true;
-#  };
-
-#  wayland.windowManager.hyprland = {
-#    enable = true; # enable Hyprland
-#    systemd.enable = true;
-#    configType = "lua";
-#    settings = 
-#  };
 }

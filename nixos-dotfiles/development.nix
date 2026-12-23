@@ -2,7 +2,14 @@
 { config, lib, pkgs, ... }:
 
 {
+
   environment.systemPackages = with pkgs; [
+    (python3.withPackages (python-pkgs: with python-pkgs; [
+      pandas
+      numpy
+      requests
+      matplotlib
+    ]))
     wine-wayland
     winetricks
     cmake
@@ -14,5 +21,7 @@
     gst_all_1.gst-plugins-good
     gst_all_1.gst-plugins-ugly
     gst_all_1.gst-libav
+    nodejs
   ];
+
 }
