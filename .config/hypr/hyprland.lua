@@ -27,7 +27,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1",
 })
 
 ---------------------
@@ -76,6 +76,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 
+
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -84,7 +85,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 5,
 
         border_size = 2,
 
@@ -323,6 +324,13 @@ hl.device({
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
+
+
+hl.config({
+  input = {
+    kb_options = "caps:escape",
+  },
+})
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
