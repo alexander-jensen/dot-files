@@ -15,6 +15,9 @@
       ./development.nix
     ];
 
+
+  services.power-profiles-daemon.enable = true;
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -68,7 +71,7 @@
     ];
   };
 
-  services.getty.autologinUser = "scarlex"; 
+  # services.getty.autologinUser = "scarlex"; 
 
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [

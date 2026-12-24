@@ -10,6 +10,15 @@
   programs.hyprlock.enable = true;
   services.hypridle.enable = true;
   security.polkit.enable = true;
+  programs.regreet { # Login manager
+    enable = true;
+    settings = {
+      background = {
+        path = ../wallpapers/sunbringer_stasis.jpg
+        fit = "Cover"; # Options: "Fill", "Contain", "Cover", "ScaleDown"
+      };
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     brightnessctl
@@ -19,6 +28,9 @@
     hypridle
     hyprlock
     hyprshutdown
+    feh
+    loupe
+    qimgv
     grim
     slurp
     wev
