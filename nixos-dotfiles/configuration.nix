@@ -164,6 +164,8 @@
     libnotify
     spotify
     inputs.nmrs.packages.${pkgs.stdenv.hostPlatform.system}.default
+    yazi
+    thunar
   ];
 }
 
