@@ -106,7 +106,7 @@
 
   system.stateVersion = "25.05"; # Dont change
   environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake ~/dot-files/nixos-dotfiles#scarlex";
+    rebuild = "sudo --preserve-env=XDG_RUNTIME_DIR nixos-rebuild switch --flake ~/dot-files/nixos-dotfiles#scarlex";
     nixedit = "vim ~/dot-files/nixos-dotfiles/";
   };
 
