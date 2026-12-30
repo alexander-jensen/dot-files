@@ -10,4 +10,4 @@ result-*
 
 
 # Ignore hardware configuration
-/nixos-dotfiles/hardware-configuration.nix
+#/nixos-dotfiles/hardware-configuration.nix
