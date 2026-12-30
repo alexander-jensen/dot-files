@@ -3,7 +3,7 @@
 {
   programs.hyprland = {
     enable = true;
-    withUWSM = false;
+    #withUWSM = false;
     xwayland.enable = true;
   };
   programs.thunar.enable = true;
