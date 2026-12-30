@@ -7,3 +7,7 @@ result-*
 
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
+
+
+# Ignore hardware configuration
+/nixos-dotfiles/hardware-configuration.nix
