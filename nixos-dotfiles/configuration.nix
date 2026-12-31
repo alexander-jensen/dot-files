@@ -72,14 +72,13 @@
   };
 
   # services.getty.autologinUser = "scarlex"; 
-
-
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "steam"
     "steam-unwrapped"
     "discord"
     "spotify"
     "corefonts"
+    "vscode"
   ];
 
   programs = {
@@ -159,6 +158,7 @@
     vencord
     discord # Swapped for webcord
     # webcord
+    vesktop
     pkgs.p7zip
     swaybg
     libnotify

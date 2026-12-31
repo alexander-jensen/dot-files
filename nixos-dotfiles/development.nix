@@ -4,6 +4,7 @@
 {
 
   environment.systemPackages = with pkgs; [
+    vscode
     (python3.withPackages (python-pkgs: with python-pkgs; [
       pandas
       numpy

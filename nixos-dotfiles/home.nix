@@ -67,12 +67,11 @@
   programs.bash = {
     enable = true;
     bashrcExtra = "export GRIM_DEFAULT_DIR=/tmp";
-    # Execute  only if variable is empty and TTY is non-graphical
-#    profileExtra = ''
-#      if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = /dev/tty1 ]; then
-#        exec start-hyprland
-#      fi
-#    '';
+    profileExtra = ''
+      if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+        exec start-hyprland
+      fi
+    '';
   };
 
 
@@ -84,11 +83,11 @@
     shellAliases = {
         ll = "ls -l";
     };
-    profileExtra = ''
-      if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-        exec start-hyprland
-      fi
-    '';
+#    profileExtra = ''
+#      if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+#        exec start-hyprland
+#      fi
+#    '';
     initContent = lib.mkOrder 1500 (builtins.readFile ./zshrc.conf);
     oh-my-zsh = {
       enable = true;

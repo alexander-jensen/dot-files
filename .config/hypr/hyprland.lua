@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu        = "wofi"
 
 
@@ -74,6 +74,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 -- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
+
 
 
 
@@ -483,5 +484,5 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("noisetorch -i")
    hl.exec_cmd("systemctl --user start hyprpolkitagent")
    hl.exec_cmd("hypridle")
-   hl.exec_cmd("discord", { workspace = "2", follow=False} )
+   hl.exec_cmd("sleep 1 & vesktop", { workspace = "2", follow=False} )
 end)
