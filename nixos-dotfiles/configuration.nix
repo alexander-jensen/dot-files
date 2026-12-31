@@ -76,6 +76,7 @@
     "steam"
     "steam-unwrapped"
     "discord"
+    "discord-unwrapped"
     "spotify"
     "corefonts"
     "vscode"

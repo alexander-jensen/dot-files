@@ -2,6 +2,12 @@
 
 {
   # Enable screen sharing
+  systemd.user.targets.hyprland-session = {
+    description = "Hyprland session";
+    bindsTo = [ "graphical-session.target" ];
+    wants = [ "graphical-session-pre.target" ];
+    after = [ "graphical-session-pre.target" ];
+  };
   security.rtkit.enable = true;
   xdg.portal = {
     enable = true;
@@ -19,9 +25,9 @@
   programs.xfconf.enable = true; # Required outside Xfce so Thunar remembers your UI preferences
   services.tumbler.enable = true; # D-Bus thumbnailer service for images
   services.gvfs.enable = true; # Needed for trash, mounting, and virtual filesystem features
-  programs.waybar.enable = true;
+  #programs.waybar.enable = true;
   programs.hyprlock.enable = true;
-  services.hypridle.enable = true;
+  #services.hypridle.enable = true;
   security.polkit.enable = true;
   programs.regreet = { # Login manager
     enable = true;
@@ -58,7 +64,7 @@
     swaybg
     wofi
     pywal16 # Wallpaper
-    pywalfox-native # Firefox dependency i think?
+    #pywalfox-native # Firefox dependency i think?
     dunst
     mangohud
     nwg-look # Theming
